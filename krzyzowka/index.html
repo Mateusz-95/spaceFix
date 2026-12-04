@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#8d0b3d" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23d4145a' width='32' height='32' rx='6'/%3E%3Ctext x='16' y='22' font-size='14' text-anchor='middle' fill='%23ffe566' font-family='sans-serif'%3E40%3C/text%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Krzyżówka panoramiczna na 40. urodziny. Rozwiąż i zobacz hasło."
+    />
+    <meta property="og:title" content="Iwona na 40 — krzyżówka panoramiczna" />
+    <meta
+      property="og:description"
+      content="Krzyżówka panoramiczna na 40. urodziny. Rozwiąż i zobacz hasło."
+    />
+    <title>Iwona na 40 — krzyżówka panoramiczna</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main id="cover" class="cover">
+      <article class="magazine">
+        <div class="kicker">
+          <p class="edition">Wydanie<br /><small>specjalne</small></p>
+          <p class="edition">Krzyżówki<br /><small>o Iwonie</small></p>
+        </div>
+        <h1>Urodzinowe</h1>
+        <div class="ribbon">40 panoramicznych</div>
+        <div class="hero">
+          <figure class="portrait">
+            <img src="images/iwona.jpg" alt="Iwona w białej marynarce, ze złotymi balonami" />
+          </figure>
+          <div class="burst" aria-hidden="true">
+            <strong>40</strong>
+            <span>haseł<br />na 40 lat!</span>
+          </div>
+        </div>
+        <div class="nameplate">
+          <span class="script">Iwona</span>
+          <span class="na40">na 40!</span>
+        </div>
+        <p class="tagline">Rozwiąż, poznaj jeszcze lepiej i świętuj razem z nami!</p>
+        <div class="blurbs">
+          <p class="blurb">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffe566" d="M6 22h20v3H6zM8 19h16l2 3H6zM10 8h12v8H10zM13 4h6v4h-6z"/></svg>
+            <span><strong>Nauczycielka z powołania</strong>Dzieci ją lubią. I wysyłają jej listy.</span>
+          </p>
+          <p class="blurb">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffe566" d="M6 20c2 6 18 6 20 0H6zM8 18c1-8 15-8 16 0H8zM15 6h2v6h-2z"/></svg>
+            <span><strong>Mistrzyni wypieków</strong>Izaura to legenda.</span>
+          </p>
+          <p class="blurb">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffe566" d="M7 6h18v20H7zM10 10h5v4h-5zm7 0h5v4h-5zM10 17h5v4h-5zm7 0h5v4h-5z"/></svg>
+            <span><strong>Ekspertka od porządku</strong>Każda szafka ma swój plan.</span>
+          </p>
+          <p class="blurb">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffe566" d="M10 6h8l2 6H8zM8 14h16l-2 12H10z"/></svg>
+            <span><strong>Kreatorka pysznych drinków</strong>Mohito i gin z tonikiem.</span>
+          </p>
+          <p class="blurb">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffe566" d="M8 22V10h3v12zm5 0V8h3v14zm5 0V12l8 6-8 4z"/></svg>
+            <span><strong>Kobieta z rockową duszą</strong>Zespół założyła jeszcze jako nastolatka.</span>
+          </p>
+          <p class="blurb">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffe566" d="M8 20c0-6 16-6 16 0v3H8zm6-12a3 3 0 1 1 4 0 3 3 0 0 1-4 0zm8 1a2 2 0 1 1 3 2l-2 1z"/></svg>
+            <span><strong>Żona, mama i opiekunka Chelsea</strong>Arek, Kaja i pies, który liże wszystkich.</span>
+          </p>
+          <p class="blurb">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffe566" d="M4 20h8l2-6 4 4 3-8 7 10H4z"/></svg>
+            <span><strong>Z Anetą na jednym rowerze</strong>Kocie łby, górka i pamiątka na nosie.</span>
+          </p>
+        </div>
+        <button class="go" id="start" type="button">Rozwiąż krzyżówkę</button>
+      </article>
+    </main>
+
+    <section id="puzzle" class="puzzle hidden" aria-label="Krzyżówka">
+      <header class="topbar">
+        <button class="icon-btn" id="back" type="button">Okładka</button>
+        <h2>Iwona na 40</h2>
+        <button class="text-btn primary" id="check" type="button">Sprawdź</button>
+      </header>
+      <p id="solved-banner" class="solved-banner hidden"></p>
+      <div class="cluebar">
+        <div class="clue-meta">
+          <span id="clue-label">1 poziomo</span>
+          <span id="progress">0 / 113</span>
+        </div>
+        <p id="clue-text" class="clue-text" aria-live="polite"></p>
+        <div class="clue-actions">
+          <button class="chip accent" id="hints-btn" type="button">Podpowiedź (8)</button>
+          <button class="chip" id="list-btn" type="button">Wszystkie hasła</button>
+        </div>
+        <p id="status" class="status"></p>
+        <p class="scroll-hint"><i></i>Złote pola złożą się w hasło. Przesuń kratkę w bok.</p>
+      </div>
+      <div class="board-scroll" id="board">
+        <div id="grid" class="grid" role="grid" aria-label="Kratka krzyżówki"></div>
+      </div>
+      <div class="keys" id="keys" aria-label="Klawiatura"></div>
+    </section>
+
+    <div id="sheet" class="sheet hidden">
+      <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <h3 id="sheet-title">40 haseł</h3>
+        <div class="clue-columns" id="clue-list"></div>
+        <button class="go" id="close-sheet" type="button">Wróć do kratki</button>
+      </div>
+    </div>
+
+    <div id="success" class="success hidden">
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+      <div class="success-card" role="dialog" aria-modal="true" aria-labelledby="success-title">
+        <p id="success-title">Udało się!</p>
+        <p id="love"></p>
+        <p class="haslo" id="haslo"></p>
+        <p id="wish"></p>
+        <button class="go" id="close-success" type="button">Zostań przy kratce</button>
+      </div>
+    </div>
+
+    <script src="js/puzzle.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

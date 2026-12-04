@@ -1,0 +1,50 @@
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+
+const code = readFileSync(new URL("../js/puzzle.js", import.meta.url), "utf8");
+const sandbox = {};
+vm.createContext(sandbox);
+vm.runInContext(code, sandbox);
+const K = sandbox.Krzyzowka;
+
+if (!K) throw new Error("brak API");
+if (K.entries.length !== 40) throw new Error("liczba haseł " + K.entries.length);
+
+const solution = {};
+const { list, cells } = K.model();
+for (const cell of list) solution[cell.key] = cell.ch;
+
+const solved = K.grade(solution);
+if (!solved.solved || solved.total !== 113) {
+  throw new Error("pełna kratka nie rozwiązuje: " + JSON.stringify(solved));
+}
+
+const empty = K.grade({});
+if (empty.solved || empty.empty !== 113) throw new Error("pusta kratka");
+
+const almost = { ...solution, "0,0": "X" };
+const wrong = K.grade(almost);
+if (wrong.solved || wrong.wrong.length !== 1 || wrong.wrong[0] !== "0,0") {
+  throw new Error("jedna zła litera: " + JSON.stringify(wrong));
+}
+
+const gold = K.gold.map(([r, c]) => cells.get(r + "," + c).ch).join("");
+if (gold !== "STOLATIWONO") throw new Error("złote pola: " + gold);
+if (K.haslo() !== "STO LAT, IWONO") throw new Error("hasło");
+if (K.love() !== "Kochamy Cię.") throw new Error("miłość: " + K.love());
+if (!K.wish().startsWith("Wszystkiego najlepszego")) throw new Error("życzenia");
+
+const seen = new Map();
+for (const entry of K.entries) {
+  const word = K.dec(entry.a);
+  if (word.length < 3) throw new Error("za krótkie " + entry.n);
+  for (let i = 0; i < word.length; i += 1) {
+    const r = entry.r + (entry.d === "D" ? i : 0);
+    const c = entry.c + (entry.d === "A" ? i : 0);
+    const key = r + "," + c;
+    if (seen.has(key) && seen.get(key) !== word[i]) throw new Error("kolizja " + key);
+    seen.set(key, word[i]);
+  }
+}
+
+console.log("ok", solved.total, "pól,", K.entries.length, "haseł");
