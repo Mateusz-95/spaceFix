@@ -1,6 +1,6 @@
 (function () {
   const K = globalThis.Krzyzowka;
-  const STORE = "iwona40-puzzle-15";
+  const STORE = "iwona40-puzzle-16";
   const built = K.model();
   const byKey = built.cells;
 
@@ -186,7 +186,7 @@
     hintsBtn.disabled = state.solved || state.hints <= 0;
     hintsBtn.textContent = "Podpowiedź (" + state.hints + ")";
     banner.classList.toggle("hidden", !state.solved);
-    if (state.solved) banner.textContent = "Hasło odgadnięte. Stuknij, żeby zobaczyć je jeszcze raz.";
+    if (state.solved) banner.textContent = "Hasło odgadnięte. Stuknij, żeby otworzyć kupon.";
     const cursorEl = grid.querySelector(".cursor");
     if (cursorEl) cursorEl.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
@@ -228,7 +228,7 @@
     state.cursor = key;
     save();
     paint();
-    setStatus("Jedna litera odsłonięta. Zostało podpowiedzi: " + state.hints + ".");
+    setStatus("Jedna litera odsłonięta. " + hintsLeft(state.hints));
     maybeSolved();
   }
 
@@ -246,8 +246,8 @@
     document.getElementById("wish").textContent = K.wish();
     const box = document.getElementById("confetti");
     box.replaceChildren();
-    const colors = ["#ffe566", "#ffffff", "#e8b84a", "#ff8ab3", "#e10600"];
-    for (let i = 0; i < 40; i += 1) {
+    const colors = ["#c4a15a", "#f7f3ec", "#e7d7c3", "#6b3144", "#f3e6ea"];
+    for (let i = 0; i < 28; i += 1) {
       const bit = document.createElement("span");
       bit.className = "bit";
       bit.style.left = Math.random() * 100 + "%";
@@ -260,8 +260,8 @@
 
   function buildGrid() {
     const gap = 2;
-    const avail = Math.min(window.innerWidth, 720) - 16;
-    const size = Math.max(30, Math.min(44, Math.floor((avail - gap * (K.cols - 1)) / K.cols)));
+    const avail = Math.min(window.innerWidth, 520) - 28;
+    const size = Math.max(26, Math.min(40, Math.floor((avail - gap * (K.cols - 1)) / K.cols)));
     document.documentElement.style.setProperty("--cell", size + "px");
     document.documentElement.style.setProperty("--cols", String(K.cols));
     grid.replaceChildren();
@@ -414,6 +414,23 @@
       event.preventDefault();
       typeLetter(event.key);
     }
+  });
+
+  function hintsLeft(n) {
+    if (n === 1) return "Została 1 podpowiedź.";
+    const teen = n % 100;
+    if (n % 10 >= 2 && n % 10 <= 4 && (teen < 10 || teen >= 20)) return "Zostały " + n + " podpowiedzi.";
+    return "Zostało " + n + " podpowiedzi.";
+  }
+
+  let resizeTimer = 0;
+  window.addEventListener("resize", () => {
+    if (puzzle.classList.contains("hidden")) return;
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      buildGrid();
+      paint();
+    }, 120);
   });
 
   load();

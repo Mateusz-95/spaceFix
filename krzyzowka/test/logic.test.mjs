@@ -39,6 +39,9 @@ const seen = new Map();
 for (const entry of K.entries) {
   const word = K.dec(entry.a);
   if (word.length < 3) throw new Error("za krótkie " + entry.n);
+  if (!entry.clue || entry.clue.length < 12) throw new Error("słabe hasło " + entry.n + entry.d);
+  const clue = entry.clue.toLocaleLowerCase("pl");
+  if (clue.includes(word.toLocaleLowerCase("pl"))) throw new Error("hasło zdradza odpowiedź " + entry.n + entry.d);
   for (let i = 0; i < word.length; i += 1) {
     const r = entry.r + (entry.d === "D" ? i : 0);
     const c = entry.c + (entry.d === "A" ? i : 0);

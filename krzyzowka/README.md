@@ -1,6 +1,6 @@
 # Krzyżówka panoramiczna na 40. urodziny
 
-Strona na telefon: okładka, a potem krzyżówka. Po poprawnym wypełnieniu pojawia się hasło. Odpowiedzi są w przeglądarce zakodowane, więc ten plik ich nie podaje.
+Strona na telefon: gotowa okładka, a potem krzyżówka. Po poprawnym wypełnieniu pojawia się hasło i kupon do odebrania u solenizantki. Odpowiedzi są w przeglądarce zakodowane, więc ten plik ich nie podaje.
 
 To nie jest strona spacefix.pl. Katalog `krzyzowka/` nie wchodzi w budowę Astro. Nie wdrażać go na produkcję serwisu.
 
