@@ -1,6 +1,6 @@
 (function () {
   const K = globalThis.Krzyzowka;
-  const STORE = "iwona40-puzzle-17";
+  const STORE = "iwona40-puzzle-18";
   const built = K.model();
   const byKey = built.cells;
 

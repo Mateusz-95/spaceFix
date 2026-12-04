@@ -15,12 +15,12 @@ const { list, cells } = K.model();
 for (const cell of list) solution[cell.key] = cell.ch;
 
 const solved = K.grade(solution);
-if (!solved.solved || solved.total !== 59) {
+if (!solved.solved || solved.total !== 60) {
   throw new Error("pełna kratka nie rozwiązuje: " + JSON.stringify(solved));
 }
 
 const empty = K.grade({});
-if (empty.solved || empty.empty !== 59) throw new Error("pusta kratka");
+if (empty.solved || empty.empty !== 60) throw new Error("pusta kratka");
 
 const target = list[0].key;
 const almost = { ...solution, [target]: "X" };
@@ -36,6 +36,14 @@ if (!K.phraseMatches("STO LAT, IWONO")) throw new Error("hasło ze spacjami");
 if (!K.phraseMatches("  sto lat iwono! ")) throw new Error("hasło luźne");
 if (!K.phraseMatches("STOLATIWONO")) throw new Error("hasło ciągiem");
 if (K.phraseMatches("STO LAT")) throw new Error("za krótkie hasło");
+
+const word = (n, d) => K.dec(K.entries.find((entry) => entry.n === n && entry.d === d).a);
+if (word(1, "A") !== "CIASTO") throw new Error("1 poziomo");
+if (word(3, "D") !== "SOLO") throw new Error("3 pionowo");
+if (word(4, "D") !== "KANAPA") throw new Error("4 pionowo");
+if (word(5, "A") !== "SERCE") throw new Error("5 poziomo");
+if (word(7, "A") !== "MOWA") throw new Error("7 poziomo");
+
 if (K.love() !== "Kochamy Cię.") throw new Error("miłość: " + K.love());
 if (!K.wish().startsWith("Wszystkiego najlepszego")) throw new Error("życzenia");
 
@@ -54,5 +62,32 @@ for (const entry of K.entries) {
     seen.set(key, word[i]);
   }
 }
+
+const grid = Array.from({ length: K.rows }, () => Array(K.cols).fill(null));
+for (const [key, ch] of seen) {
+  const [r, c] = key.split(",").map(Number);
+  grid[r][c] = ch;
+}
+function runs(dr, dc) {
+  for (let r = 0; r < K.rows; r += 1) {
+    for (let c = 0; c < K.cols; c += 1) {
+      if (!grid[r][c]) continue;
+      const pr = r - dr;
+      const pc = c - dc;
+      if (pr >= 0 && pc >= 0 && pr < K.rows && pc < K.cols && grid[pr][pc]) continue;
+      let len = 0;
+      let rr = r;
+      let cc = c;
+      while (rr < K.rows && cc < K.cols && grid[rr][cc]) {
+        len += 1;
+        rr += dr;
+        cc += dc;
+      }
+      if (len === 2) throw new Error("dwuliterowiec " + r + "," + c);
+    }
+  }
+}
+runs(0, 1);
+runs(1, 0);
 
 console.log("ok", solved.total, "pól,", K.entries.length, "haseł");
