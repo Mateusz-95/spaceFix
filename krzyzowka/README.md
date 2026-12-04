@@ -14,8 +14,10 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Potem otwórz `http://127.0.0.1:8765/`.
 
-## GitHub Pages
+## Gdzie to opublikować
 
-Jeśli ten katalog jest w osobnym repozytorium, w ustawieniach Pages wybierz gałąź z plikiem `index.html` w katalogu głównym.
+GitHub Pages spaceFix publikuje wyłącznie wynik `astro build` (katalog `dist/`) po pushu na `main`. Ta krzyżówka do `dist/` nie wchodzi, więc nie pojawia się na stronie projektu.
 
-Jeśli zostaje w tym repozytorium, adresem będzie ścieżka `/krzyzowka/` na stronie projektu. Nadal nie jest to wdrożenie spacefix.pl i nie wymaga gałęzi `prod`.
+Wdrożenie spacefix.pl startuje z pusha na gałąź `prod` i też kopiuje tylko `dist/`.
+
+Własny adres z GitHuba: skopiuj pliki z tego katalogu do nowego repozytorium, z `index.html` w katalogu głównym, i włącz Pages dla tego repozytorium.
