@@ -1,6 +1,6 @@
 (function () {
   const K = globalThis.Krzyzowka;
-  const STORE = "iwona40-puzzle-16";
+  const STORE = "iwona40-puzzle-17";
   const built = K.model();
   const byKey = built.cells;
 
@@ -18,6 +18,9 @@
   const clueList = document.getElementById("clue-list");
   const success = document.getElementById("success");
   const banner = document.getElementById("solved-banner");
+  const phraseForm = document.getElementById("phrase-form");
+  const phraseInput = document.getElementById("phrase-input");
+  const phraseStatus = document.getElementById("phrase-status");
 
   const state = {
     user: {},
@@ -25,6 +28,7 @@
     cursor: K.entries[0].r + "," + K.entries[0].c,
     hints: K.hintsMax,
     solved: false,
+    phrase: false,
     checked: false,
     wrong: new Set(),
     touched: false,
@@ -39,7 +43,8 @@
       if (data.dir === "A" || data.dir === "D") state.dir = data.dir;
       if (typeof data.cursor === "string" && byKey.has(data.cursor)) state.cursor = data.cursor;
       if (typeof data.hints === "number") state.hints = data.hints;
-      if (data.solved) state.solved = true;
+      if (data.solved && K.grade(state.user).solved) state.solved = true;
+      if (data.phrase && state.solved) state.phrase = true;
     } catch (err) {
       /* prywatny tryb albo uszkodzony zapis */
     }
@@ -55,6 +60,7 @@
           cursor: state.cursor,
           hints: state.hints,
           solved: state.solved,
+          phrase: state.phrase,
         }),
       );
     } catch (err) {
@@ -185,8 +191,11 @@
     progress.textContent = result.filled + " / " + result.total;
     hintsBtn.disabled = state.solved || state.hints <= 0;
     hintsBtn.textContent = "Podpowiedź (" + state.hints + ")";
+    phraseForm.classList.toggle("hidden", !(state.solved && !state.phrase));
+    keys.classList.toggle("hidden", state.solved);
     banner.classList.toggle("hidden", !state.solved);
-    if (state.solved) banner.textContent = "Hasło odgadnięte. Stuknij, żeby otworzyć kupon.";
+    if (state.phrase) banner.textContent = "Hasło odgadnięte. Stuknij, żeby otworzyć kupon.";
+    else if (state.solved) banner.textContent = "Kratka gotowa. Ułóż hasło ze złotych pól.";
     const cursorEl = grid.querySelector(".cursor");
     if (cursorEl) cursorEl.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
@@ -201,8 +210,15 @@
     state.wrong = new Set(result.wrong);
     paint();
     if (result.solved) {
-      setStatus("Wszystko się zgadza.");
-      celebrate();
+      state.solved = true;
+      save();
+      paint();
+      if (state.phrase) {
+        celebrate();
+        return;
+      }
+      setStatus("Kratka się zgadza. Teraz ułóż hasło ze złotych pól.");
+      focusPhrase();
       return;
     }
     const bits = [];
@@ -233,10 +249,35 @@
   }
 
   function maybeSolved() {
-    if (K.grade(state.user).solved) celebrate();
+    if (!K.grade(state.user).solved || state.phrase) return;
+    state.solved = true;
+    save();
+    paint();
+    setStatus("Kratka się zgadza. Teraz ułóż hasło ze złotych pól.");
+    focusPhrase();
+  }
+
+  function focusPhrase() {
+    if (state.phrase) return;
+    phraseInput.focus();
+  }
+
+  function submitPhrase(event) {
+    event.preventDefault();
+    if (!state.solved || state.phrase) return;
+    if (!K.phraseMatches(phraseInput.value)) {
+      phraseStatus.textContent = "Jeszcze nie to. Czytaj złote pola po numerach, od 1 do 11.";
+      phraseInput.focus();
+      return;
+    }
+    phraseStatus.textContent = "";
+    state.phrase = true;
+    save();
+    celebrate();
   }
 
   function celebrate() {
+    if (!state.phrase) return;
     state.solved = true;
     state.wrong = new Set();
     save();
@@ -277,7 +318,13 @@
         }
         el.type = "button";
         el.dataset.key = key;
-        if (cell.gold) el.classList.add("gold");
+        if (cell.gold) {
+          el.classList.add("gold");
+          const mark = document.createElement("span");
+          mark.className = "gold-num";
+          mark.textContent = String(cell.gold);
+          el.appendChild(mark);
+        }
         if (cell.n) {
           const num = document.createElement("span");
           num.className = "num";
@@ -346,7 +393,7 @@
     puzzle.classList.remove("hidden");
     buildGrid();
     paint();
-    if (state.solved) celebrate();
+    if (state.phrase) celebrate();
   }
 
   function showCover() {
@@ -363,13 +410,21 @@
   document.getElementById("list-btn").addEventListener("click", showList);
   document.getElementById("close-sheet").addEventListener("click", () => sheet.classList.add("hidden"));
   document.getElementById("close-success").addEventListener("click", () => success.classList.add("hidden"));
-  banner.addEventListener("click", celebrate);
+  banner.addEventListener("click", () => {
+    if (state.phrase) celebrate();
+    else focusPhrase();
+  });
+  phraseForm.addEventListener("submit", submitPhrase);
+  phraseInput.addEventListener("input", () => {
+    phraseStatus.textContent = "";
+  });
   sheet.addEventListener("click", (event) => {
     if (event.target === sheet) sheet.classList.add("hidden");
   });
 
   document.addEventListener("keydown", (event) => {
     if (puzzle.classList.contains("hidden")) return;
+    if (event.target && event.target.tagName === "INPUT") return;
     if (!sheet.classList.contains("hidden") || !success.classList.contains("hidden")) {
       if (event.key === "Escape") {
         sheet.classList.add("hidden");

@@ -319,9 +319,21 @@ button:focus-visible {
 
 .letter {
   display: block;
-  padding-top: 4px;
+  padding-top: 1px;
   line-height: 1;
 }
+
+.gold-num {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1;
+  color: #6d5420;
+}
+
+.cell.cursor .gold-num { color: #f7f3ec; }
 
 .legend {
   width: max-content;
@@ -336,6 +348,56 @@ button:focus-visible {
   padding: 8px 8px calc(10px + env(safe-area-inset-bottom));
   display: grid;
   gap: 6px;
+}
+
+.phrase-form {
+  background: #241c1a;
+  color: #f7f3ec;
+  padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
+}
+
+.phrase-form label {
+  display: block;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0 0 8px;
+}
+
+.phrase-row {
+  display: flex;
+  gap: 8px;
+}
+
+.phrase-form input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-radius: 12px;
+  background: #f7f3ec;
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  padding: 12px 14px;
+}
+
+.phrase-form button {
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--wine-deep);
+  font-family: system-ui, sans-serif;
+  font-weight: 650;
+  font-size: 15px;
+  padding: 12px 16px;
+}
+
+.phrase-status {
+  min-height: 1.2em;
+  margin: 8px 0 0;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #f0d7c8;
 }
 
 .kb-row { display: flex; gap: 4px; justify-content: center; }

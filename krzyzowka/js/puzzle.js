@@ -7,21 +7,21 @@
   const dec = (codes) => String.fromCharCode.apply(null, codes.map((n) => n - 7));
 
   const ENTRIES = [
-    {n:1, d:"A", r:0, c:3, a:[74, 80, 72, 90, 91, 86], clue:"Pachnie w całym domu, kiedy Iwona piecze"},
-    {n:1, d:"D", r:0, c:3, a:[74, 79, 76, 83, 90, 76, 72], clue:"Wita każdego gościa, i to językiem"},
-    {n:2, d:"D", r:2, c:6, a:[87, 86, 74, 97, 91, 72], clue:"Tutaj lądują listy i prezenty od dzieci"},
-    {n:3, d:"D", r:3, c:1, a:[82, 72, 81, 72], clue:"Córka, która mówi do niej „mamo”"},
-    {n:4, d:"D", r:3, c:9, a:[72, 85, 76, 91, 72], clue:"Siostra z jednego siodełka i jednej górki"},
-    {n:5, d:"A", r:4, c:3, a:[90, 76, 89, 74, 76], clue:"Ma je otwarte na oścież dla swoich"},
+    {n:1, d:"A", r:0, c:3, a:[74, 80, 72, 90, 91, 86], clue:"Domowa słodkość na stół. Ta bez własnego imienia"},
+    {n:1, d:"D", r:0, c:3, a:[74, 79, 76, 83, 90, 76, 72], clue:"Pies Iwony, który wita gości już w progu"},
+    {n:2, d:"D", r:2, c:6, a:[87, 86, 74, 97, 91, 72], clue:"Tędy do nauczycielki idą listy i prezenty wysyłane przez dzieci"},
+    {n:3, d:"D", r:3, c:1, a:[82, 72, 81, 72], clue:"Jedyna córka Iwony i Arka"},
+    {n:4, d:"D", r:3, c:9, a:[72, 85, 76, 91, 72], clue:"Siostra, z którą Iwona zjechała z górki na jednym rowerze"},
+    {n:5, d:"A", r:4, c:3, a:[90, 76, 89, 74, 76], clue:"Bije u Iwony najmocniej, kiedy jest wśród swoich"},
     {n:6, d:"A", r:4, c:9, a:[85, 86, 90], clue:"Złamała go, zjeżdżając z górki po kocich łbach"},
-    {n:7, d:"A", r:6, c:0, a:[84, 72, 84, 72], clue:"Tak mówi do niej Kaja"},
+    {n:7, d:"A", r:6, c:0, a:[84, 72, 84, 72], clue:"Najważniejsza kobieta w życiu Kai"},
     {n:7, d:"D", r:6, c:0, a:[84, 86, 79, 80, 91, 86], clue:"Mięta, limonka i jej popis w jednej szklance"},
-    {n:8, d:"A", r:7, c:4, a:[80, 97, 72, 92, 89, 72], clue:"Wypiek, który w tej rodzinie ma własne imię"},
+    {n:8, d:"A", r:7, c:4, a:[80, 97, 72, 92, 89, 72], clue:"Najbardziej legendarny wypiek Iwony"},
     {n:9, d:"D", r:7, c:8, a:[89, 86, 94, 76, 89], clue:"Jeden na dwie siostry. Zjechały na nim z górki"},
     {n:10, d:"D", r:8, c:2, a:[78, 80, 85], clue:"Lubi go z tonikiem, w dobrym towarzystwie"},
     {n:11, d:"D", r:8, c:10, a:[89, 86, 74, 82], clue:"Grała go w zespole, który założyła jako nastolatka"},
     {n:12, d:"A", r:10, c:0, a:[91, 86, 85, 80, 82], clue:"Bez niego gin zostałby w szklance sam"},
-    {n:13, d:"A", r:11, c:7, a:[72, 89, 76, 82], clue:"Mąż Iwony i tata Kai"},
+    {n:13, d:"A", r:11, c:7, a:[72, 89, 76, 82], clue:"Ukochany Iwony, wybranek jej serca"},
   ];
 
   const GOLD = [[0, 6], [0, 7], [0, 8], [3, 3], [3, 9], [6, 6], [7, 4], [9, 8], [9, 10], [10, 2], [11, 0]];
@@ -53,10 +53,10 @@
         if (i === 0) cell.n = entry.n;
       }
     });
-    GOLD.forEach(([r, c]) => {
+    GOLD.forEach(([r, c], index) => {
       const cell = cells.get(r + "," + c);
       if (!cell) throw new Error("Złote pole poza kratką");
-      cell.gold = true;
+      cell.gold = index + 1;
     });
     const list = Array.from(cells.values()).sort((a, b) => a.r - b.r || a.c - b.c);
     return { cells, list };
@@ -80,6 +80,16 @@
     };
   }
 
+  function lettersOnly(text) {
+    return String(text || "")
+      .toLocaleUpperCase("pl")
+      .replace(/[^A-ZĄĆĘŁŃÓŚŹŻ]/g, "");
+  }
+
+  function phraseMatches(text) {
+    return lettersOnly(text) === lettersOnly(dec(HASLO));
+  }
+
   function solutionMap() {
     const { list } = model();
     const user = {};
@@ -100,6 +110,7 @@
     grade,
     solutionMap,
     haslo: () => dec(HASLO),
+    phraseMatches,
     love: () => dec(LOVE),
     wish: () => dec(WISH),
   };

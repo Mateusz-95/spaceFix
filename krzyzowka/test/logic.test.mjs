@@ -32,6 +32,10 @@ if (wrong.solved || wrong.wrong.length !== 1 || wrong.wrong[0] !== target) {
 const gold = K.gold.map(([r, c]) => cells.get(r + "," + c).ch).join("");
 if (gold !== "STOLATIWONO") throw new Error("złote pola: " + gold);
 if (K.haslo() !== "STO LAT, IWONO") throw new Error("hasło");
+if (!K.phraseMatches("STO LAT, IWONO")) throw new Error("hasło ze spacjami");
+if (!K.phraseMatches("  sto lat iwono! ")) throw new Error("hasło luźne");
+if (!K.phraseMatches("STOLATIWONO")) throw new Error("hasło ciągiem");
+if (K.phraseMatches("STO LAT")) throw new Error("za krótkie hasło");
 if (K.love() !== "Kochamy Cię.") throw new Error("miłość: " + K.love());
 if (!K.wish().startsWith("Wszystkiego najlepszego")) throw new Error("życzenia");
 

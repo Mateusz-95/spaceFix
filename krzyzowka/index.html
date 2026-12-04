@@ -26,8 +26,8 @@
         <img
           class="cover-art"
           src="images/okladka.jpg"
-          width="1060"
-          height="1430"
+          width="1086"
+          height="1448"
           alt="Okładka: Iwona na 40. Urodzinowe krzyżówki panoramiczne."
           fetchpriority="high"
         />
@@ -57,12 +57,30 @@
           <button class="chip" id="list-btn" type="button">Wszystkie hasła</button>
         </div>
         <p id="status" class="status"></p>
-        <p class="scroll-hint"><i></i>Złote pola złożą się w hasło. Na końcu czeka coś od solenizantki.</p>
+        <p class="scroll-hint"><i></i>Złote pola mają numery w rogu. Ułóż z nich hasło.</p>
       </div>
       <div class="board-scroll" id="board">
         <div id="grid" class="grid" role="grid" aria-label="Kratka krzyżówki"></div>
       </div>
       <div class="keys" id="keys" aria-label="Klawiatura"></div>
+      <form id="phrase-form" class="phrase-form hidden" autocomplete="off">
+        <label for="phrase-input">Złote pola od 1 do 11 ułóż w hasło i wpisz je.</label>
+        <div class="phrase-row">
+          <input
+            id="phrase-input"
+            type="text"
+            maxlength="40"
+            enterkeyhint="go"
+            autocapitalize="characters"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Hasło"
+            aria-label="Hasło ze złotych pól"
+          />
+          <button type="submit">Gotowe</button>
+        </div>
+        <p id="phrase-status" class="phrase-status"></p>
+      </form>
     </section>
 
     <div id="sheet" class="sheet hidden">
