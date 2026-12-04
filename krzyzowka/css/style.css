@@ -185,8 +185,18 @@ button:focus-visible {
 
 .clue-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: 8px;
+}
+
+#hints-btn,
+#list-btn {
+  flex: 1 1 calc(50% - 4px);
+}
+
+#restart {
+  flex: 1 1 100%;
 }
 
 .chip {

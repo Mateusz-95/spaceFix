@@ -511,6 +511,35 @@
     if (state.phrase) celebrate();
   }
 
+  function restart() {
+    const dirty = Object.keys(state.user).length > 0 || state.solved || state.phrase;
+    if (dirty && !window.confirm("Zacząć krzyżówkę od nowa? Zapisane litery znikną.")) return;
+    state.user = {};
+    state.dir = "A";
+    state.cursor = K.entries[0].r + "," + K.entries[0].c;
+    state.hints = K.hintsMax;
+    state.solved = false;
+    state.phrase = false;
+    state.checked = false;
+    state.wrong = new Set();
+    state.touched = false;
+    state.origin = {};
+    replay = 0;
+    pending = [];
+    skipLetter = null;
+    phraseInput.value = "";
+    phraseStatus.textContent = "";
+    success.classList.add("hidden");
+    sheet.classList.add("hidden");
+    try {
+      localStorage.removeItem(STORE);
+    } catch (err) {
+      /* gra i tak startuje od pustej kratki */
+    }
+    paint();
+    setStatus("Czysta kratka. Możesz zacząć od nowa.");
+  }
+
   function showCover() {
     success.classList.add("hidden");
     sheet.classList.add("hidden");
@@ -523,6 +552,7 @@
   document.getElementById("check").addEventListener("click", check);
   hintsBtn.addEventListener("click", hint);
   document.getElementById("list-btn").addEventListener("click", showList);
+  document.getElementById("restart").addEventListener("click", restart);
   document.getElementById("close-sheet").addEventListener("click", () => sheet.classList.add("hidden"));
   document.getElementById("close-success").addEventListener("click", () => success.classList.add("hidden"));
   banner.addEventListener("click", () => {
