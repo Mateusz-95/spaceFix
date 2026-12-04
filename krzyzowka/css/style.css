@@ -364,7 +364,7 @@ h1 {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(15, var(--cell));
+  grid-template-columns: repeat(var(--cols, 12), var(--cell));
   grid-auto-rows: var(--cell);
   gap: 2px;
   width: max-content;

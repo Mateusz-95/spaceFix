@@ -8,23 +8,24 @@ vm.runInContext(code, sandbox);
 const K = sandbox.Krzyzowka;
 
 if (!K) throw new Error("brak API");
-if (K.entries.length !== 40) throw new Error("liczba haseł " + K.entries.length);
+if (K.entries.length !== 15) throw new Error("liczba haseł " + K.entries.length);
 
 const solution = {};
 const { list, cells } = K.model();
 for (const cell of list) solution[cell.key] = cell.ch;
 
 const solved = K.grade(solution);
-if (!solved.solved || solved.total !== 113) {
+if (!solved.solved || solved.total !== 59) {
   throw new Error("pełna kratka nie rozwiązuje: " + JSON.stringify(solved));
 }
 
 const empty = K.grade({});
-if (empty.solved || empty.empty !== 113) throw new Error("pusta kratka");
+if (empty.solved || empty.empty !== 59) throw new Error("pusta kratka");
 
-const almost = { ...solution, "0,0": "X" };
+const target = list[0].key;
+const almost = { ...solution, [target]: "X" };
 const wrong = K.grade(almost);
-if (wrong.solved || wrong.wrong.length !== 1 || wrong.wrong[0] !== "0,0") {
+if (wrong.solved || wrong.wrong.length !== 1 || wrong.wrong[0] !== target) {
   throw new Error("jedna zła litera: " + JSON.stringify(wrong));
 }
 

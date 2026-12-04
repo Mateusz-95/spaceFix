@@ -1,6 +1,6 @@
 (function () {
   const K = globalThis.Krzyzowka;
-  const STORE = "iwona40-puzzle";
+  const STORE = "iwona40-puzzle-15";
   const built = K.model();
   const byKey = built.cells;
 
@@ -22,7 +22,7 @@
   const state = {
     user: {},
     dir: "A",
-    cursor: "0,0",
+    cursor: K.entries[0].r + "," + K.entries[0].c,
     hints: K.hintsMax,
     solved: false,
     checked: false,
@@ -259,8 +259,11 @@
   }
 
   function buildGrid() {
-    const size = Math.max(34, Math.min(42, Math.floor((Math.min(window.innerWidth, 760) - 20) / K.cols)));
+    const gap = 2;
+    const avail = Math.min(window.innerWidth, 720) - 16;
+    const size = Math.max(30, Math.min(44, Math.floor((avail - gap * (K.cols - 1)) / K.cols)));
     document.documentElement.style.setProperty("--cell", size + "px");
+    document.documentElement.style.setProperty("--cols", String(K.cols));
     grid.replaceChildren();
     for (let r = 0; r < K.rows; r += 1) {
       for (let c = 0; c < K.cols; c += 1) {
