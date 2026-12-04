@@ -1,6 +1,6 @@
 (function () {
   const K = globalThis.Krzyzowka;
-  const STORE = "iwona40-puzzle-19";
+  const STORE = "iwona40-puzzle-20";
   const built = K.model();
   const byKey = built.cells;
 
@@ -33,6 +33,8 @@
     wrong: new Set(),
     touched: false,
   };
+
+  let replay = 0;
 
   function load() {
     try {
@@ -91,6 +93,7 @@
       if (state.solved && byKey.has(key)) state.cursor = key;
     }
     if (!byKey.has(key)) return;
+    replay = 0;
     const cell = byKey.get(key);
     if (dir === "A" && cell.across) state.dir = "A";
     else if (dir === "D" && cell.down) state.dir = "D";
@@ -119,15 +122,38 @@
     if (next) select(next, entry.d);
   }
 
+  function nudgeCursor() {
+    const el = grid.querySelector(".cursor");
+    if (!el) return;
+    el.classList.remove("nudge");
+    void el.offsetWidth;
+    el.classList.add("nudge");
+  }
+
   function typeLetter(letter) {
     if (state.solved) return;
     const clean = String(letter || "").toLocaleUpperCase("pl");
     if (!clean || clean.length !== 1) return;
-    state.user[state.cursor] = clean;
-    state.wrong.delete(state.cursor);
     const entry = currentEntry();
     const cells = entryCells(entry);
     const index = cells.indexOf(state.cursor);
+    const here = byKey.get(state.cursor);
+    if (here && !state.user[state.cursor] && index > 0 && clean !== here.ch) {
+      const prefixReady = cells.slice(0, index).every((key) => state.user[key]);
+      const repeated = prefixReady && clean === state.user[cells[Math.min(replay, index - 1)]];
+      if (repeated && replay < index) {
+        replay += 1;
+        nudgeCursor();
+        return;
+      }
+      if (repeated && replay >= index) {
+        nudgeCursor();
+        return;
+      }
+    }
+    replay = 0;
+    state.user[state.cursor] = clean;
+    state.wrong.delete(state.cursor);
     const next = cells[index + 1];
     if (next) state.cursor = next;
     else focusNextOpen(entry);
@@ -138,6 +164,7 @@
 
   function backspace() {
     if (state.solved) return;
+    replay = 0;
     if (state.user[state.cursor]) {
       delete state.user[state.cursor];
       state.wrong.delete(state.cursor);
@@ -241,7 +268,11 @@
     state.user[key] = byKey.get(key).ch;
     state.wrong.delete(key);
     state.hints -= 1;
-    state.cursor = key;
+    const owner = byKey.get(key);
+    const hinted = (state.dir === "A" ? owner.across : owner.down) || owner.across || owner.down;
+    const nextEmpty = entryCells(hinted).find((item) => !state.user[item]);
+    state.cursor = nextEmpty || key;
+    state.dir = hinted.d;
     save();
     paint();
     setStatus("Jedna litera odsłonięta. " + hintsLeft(state.hints));
@@ -376,9 +407,10 @@
           button.className = "clue-link" + (entryDone(entry) ? " done" : "");
           button.textContent = entry.n + ". " + entry.clue;
           button.addEventListener("click", () => {
-            const first = entryCells(entry)[0];
+            const cells = entryCells(entry);
+            const target = cells.find((key) => !state.user[key]) || cells[0];
             sheet.classList.add("hidden");
-            select(first, entry.d);
+            select(target, entry.d);
             save();
           });
           block.appendChild(button);
