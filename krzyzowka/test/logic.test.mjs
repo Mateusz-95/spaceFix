@@ -39,10 +39,10 @@ if (K.phraseMatches("STO LAT")) throw new Error("za krótkie hasło");
 
 const word = (n, d) => K.dec(K.entries.find((entry) => entry.n === n && entry.d === d).a);
 if (word(1, "A") !== "CIASTO") throw new Error("1 poziomo");
-if (word(3, "D") !== "SOLO") throw new Error("3 pionowo");
+if (word(3, "D") !== "NUTA") throw new Error("3 pionowo");
 if (word(4, "D") !== "KANAPA") throw new Error("4 pionowo");
 if (word(5, "A") !== "SERCE") throw new Error("5 poziomo");
-if (word(7, "A") !== "MOWA") throw new Error("7 poziomo");
+if (word(7, "A") !== "MAPA") throw new Error("7 poziomo");
 
 if (K.love() !== "Kochamy Cię.") throw new Error("miłość: " + K.love());
 if (!K.wish().startsWith("Wszystkiego najlepszego")) throw new Error("życzenia");
