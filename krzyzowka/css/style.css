@@ -283,6 +283,17 @@ button:focus-visible {
 
 .cell.word { background: #e7d3c4; }
 
+.cell.kept::before {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--gold-line);
+}
+
 .cell.gold.word { background: #e4c27a; }
 
 .cell.cursor,

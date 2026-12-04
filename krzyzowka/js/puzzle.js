@@ -10,7 +10,7 @@
     {n:1, d:"A", r:0, c:3, a:[74, 80, 72, 90, 91, 86], clue:"Iwona uwielbia je piec w wolnych chwilach. Na te urodziny upiekła ich aż pięć"},
     {n:1, d:"D", r:0, c:3, a:[74, 79, 76, 83, 90, 76, 72], clue:"Pies Iwony, który wita gości już w progu"},
     {n:2, d:"D", r:2, c:6, a:[87, 86, 74, 97, 91, 72], clue:"Ostatnio w szkole Iwona poprosiła dzieci, żeby wysłały listy. Chciała im pokazać, jak działa"},
-    {n:3, d:"D", r:3, c:1, a:[84, 267, 82, 72], clue:"Bez niej żaden wypiek Iwony nie wejdzie do piekarnika"},
+    {n:3, d:"D", r:3, c:1, a:[84, 267, 82, 72], clue:"Kluczowy składnik kakaowego spodu w Izaurze"},
     {n:4, d:"D", r:2, c:9, a:[82, 72, 85, 72, 87, 72], clue:"Jeden z ostatnich zakupów do salonu Iwony"},
     {n:5, d:"A", r:4, c:3, a:[90, 76, 89, 74, 76], clue:"Iwona jest pomocna i kochana. Ma je na dłoni"},
     {n:6, d:"A", r:4, c:9, a:[85, 86, 90], clue:"Złamała go, zjeżdżając z górki po kocich łbach"},

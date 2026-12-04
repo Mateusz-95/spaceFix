@@ -32,9 +32,12 @@
     checked: false,
     wrong: new Set(),
     touched: false,
+    origin: {},
   };
 
   let replay = 0;
+  let pending = [];
+  let skipLetter = null;
 
   function load() {
     try {
@@ -47,6 +50,7 @@
       if (typeof data.hints === "number") state.hints = data.hints;
       if (data.solved && K.grade(state.user).solved) state.solved = true;
       if (data.phrase && state.solved) state.phrase = true;
+      if (data.origin && typeof data.origin === "object") state.origin = data.origin;
     } catch (err) {
       /* prywatny tryb albo uszkodzony zapis */
     }
@@ -63,6 +67,7 @@
           hints: state.hints,
           solved: state.solved,
           phrase: state.phrase,
+          origin: state.origin,
         }),
       );
     } catch (err) {
@@ -94,6 +99,8 @@
     }
     if (!byKey.has(key)) return;
     replay = 0;
+    pending = [];
+    skipLetter = null;
     const cell = byKey.get(key);
     if (dir === "A" && cell.across) state.dir = "A";
     else if (dir === "D" && cell.down) state.dir = "D";
@@ -122,6 +129,39 @@
     if (next) select(next, entry.d);
   }
 
+  function entryId(entry) {
+    return entry.n + "|" + entry.d;
+  }
+
+  function isLocked(key, entry) {
+    const cell = byKey.get(key);
+    if (!cell || !state.user[key] || !cell.across || !cell.down) return false;
+    const origin = state.origin[key];
+    return Boolean(origin) && origin !== entryId(entry);
+  }
+
+  function runOfFilled(cells, start) {
+    const letters = [];
+    let i = start;
+    while (i < cells.length && state.user[cells[i]]) {
+      letters.push(state.user[cells[i]]);
+      i += 1;
+    }
+    return { index: i, letters };
+  }
+
+  function placeAfter(cells, index, entry) {
+    const run = runOfFilled(cells, index + 1);
+    if (run.index < cells.length) {
+      pending = run.letters;
+      state.cursor = cells[run.index];
+      return;
+    }
+    pending = [];
+    skipLetter = run.letters[0] || null;
+    focusNextOpen(entry);
+  }
+
   function nudgeCursor() {
     const el = grid.querySelector(".cursor");
     if (!el) return;
@@ -138,7 +178,33 @@
     const cells = entryCells(entry);
     const index = cells.indexOf(state.cursor);
     const here = byKey.get(state.cursor);
-    if (here && !state.user[state.cursor] && index > 0 && clean !== here.ch) {
+    if (!here) return;
+
+    if (skipLetter && !state.user[state.cursor] && clean === skipLetter && clean !== here.ch) {
+      skipLetter = null;
+      nudgeCursor();
+      return;
+    }
+    skipLetter = null;
+
+    if (state.user[state.cursor]) {
+      if (clean === state.user[state.cursor]) {
+        replay = 0;
+        placeAfter(cells, index, entry);
+        save();
+        paint();
+        maybeSolved();
+        return;
+      }
+      if (isLocked(state.cursor, entry)) {
+        nudgeCursor();
+        return;
+      }
+    } else if (pending.length && clean === pending[0] && clean !== here.ch) {
+      pending.shift();
+      nudgeCursor();
+      return;
+    } else if (index > 0 && clean !== here.ch) {
       const prefixReady = cells.slice(0, index).every((key) => state.user[key]);
       const repeated = prefixReady && clean === state.user[cells[Math.min(replay, index - 1)]];
       if (repeated && replay < index) {
@@ -151,12 +217,13 @@
         return;
       }
     }
+
+    pending = [];
     replay = 0;
     state.user[state.cursor] = clean;
+    state.origin[state.cursor] = entryId(entry);
     state.wrong.delete(state.cursor);
-    const next = cells[index + 1];
-    if (next) state.cursor = next;
-    else focusNextOpen(entry);
+    placeAfter(cells, index, entry);
     save();
     paint();
     maybeSolved();
@@ -165,18 +232,31 @@
   function backspace() {
     if (state.solved) return;
     replay = 0;
-    if (state.user[state.cursor]) {
-      delete state.user[state.cursor];
-      state.wrong.delete(state.cursor);
-    } else {
-      const entry = currentEntry();
-      const cells = entryCells(entry);
-      const index = cells.indexOf(state.cursor);
-      const prev = cells[index - 1];
-      if (prev) {
-        state.cursor = prev;
-        delete state.user[prev];
-        state.wrong.delete(prev);
+    pending = [];
+    skipLetter = null;
+    const entry = currentEntry();
+    const cells = entryCells(entry);
+    let index = cells.indexOf(state.cursor);
+    if (index < 0) return;
+    const clear = (key) => {
+      delete state.user[key];
+      delete state.origin[key];
+      state.wrong.delete(key);
+    };
+    if (state.user[state.cursor] && !isLocked(state.cursor, entry)) {
+      clear(state.cursor);
+      save();
+      paint();
+      return;
+    }
+    while (index > 0) {
+      index -= 1;
+      const key = cells[index];
+      state.cursor = key;
+      if (!state.user[key]) break;
+      if (!isLocked(key, entry)) {
+        clear(key);
+        break;
       }
     }
     save();
@@ -193,8 +273,9 @@
       const entry = K.entries[(start + offset) % K.entries.length];
       const hole = entryCells(entry).find((key) => state.user[key] !== byKey.get(key).ch);
       if (hole) {
+        const origin = state.origin[hole];
         state.cursor = hole;
-        state.dir = entry.d;
+        state.dir = origin ? (origin.slice(-1) === "D" ? "D" : "A") : entry.d;
         return;
       }
     }
@@ -208,6 +289,7 @@
       el.classList.toggle("word", wordKeys.has(key));
       el.classList.toggle("cursor", key === state.cursor);
       el.classList.toggle("wrong", state.wrong.has(key));
+      el.classList.toggle("kept", isLocked(key, entry));
       el.querySelector(".letter").textContent = state.user[key] || "";
       el.disabled = state.solved;
     });
@@ -265,11 +347,12 @@
       key = any && any.key;
     }
     if (!key) return;
-    state.user[key] = byKey.get(key).ch;
-    state.wrong.delete(key);
-    state.hints -= 1;
     const owner = byKey.get(key);
     const hinted = (state.dir === "A" ? owner.across : owner.down) || owner.across || owner.down;
+    state.user[key] = byKey.get(key).ch;
+    state.origin[key] = entryId(hinted);
+    state.wrong.delete(key);
+    state.hints -= 1;
     const nextEmpty = entryCells(hinted).find((item) => !state.user[item]);
     state.cursor = nextEmpty || key;
     state.dir = hinted.d;
