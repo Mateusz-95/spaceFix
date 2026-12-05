@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#3f2430" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%233f2430' width='32' height='32' rx='6'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='%23f7f3ec' font-family='Georgia, serif'%3E40%3C/text%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Krzyżówka na 40. urodziny Iwony. Rozwiąż hasło i odbierz coś od solenizantki."
+    />
+    <meta property="og:title" content="Iwona na 40 — krzyżówka" />
+    <meta
+      property="og:description"
+      content="Krzyżówka na 40. urodziny Iwony. Rozwiąż hasło i odbierz coś od solenizantki."
+    />
+    <title>Iwona na 40 — krzyżówka</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main id="cover" class="cover">
+      <article class="issue">
+        <img
+          class="cover-art"
+          src="images/okladka.jpg"
+          width="1086"
+          height="1448"
+          alt="Okładka: Iwona na 40. Urodzinowe krzyżówki panoramiczne."
+          fetchpriority="high"
+        />
+        <div class="invite">
+          <p class="invite-title">Na mecie czeka coś od solenizantki.</p>
+          <p class="invite-note">Jeszcze tego nie zdradzamy.</p>
+          <button class="go" id="start" type="button">Rozwiąż krzyżówkę</button>
+        </div>
+      </article>
+    </main>
+
+    <section id="puzzle" class="puzzle hidden" aria-label="Krzyżówka">
+      <header class="topbar">
+        <button class="icon-btn" id="back" type="button">Okładka</button>
+        <h2>Iwona na 40</h2>
+        <button class="text-btn primary" id="check" type="button">Sprawdź</button>
+      </header>
+      <p id="solved-banner" class="solved-banner hidden"></p>
+      <div class="cluebar">
+        <div class="clue-meta">
+          <span id="clue-label">1 poziomo</span>
+          <span id="progress">0 / 60</span>
+        </div>
+        <p id="clue-text" class="clue-text" aria-live="polite"></p>
+        <div class="clue-actions">
+          <button class="chip accent" id="hints-btn" type="button">Podpowiedź (5)</button>
+          <button class="chip" id="list-btn" type="button">Wszystkie hasła</button>
+          <button class="chip" id="restart" type="button">Od nowa</button>
+        </div>
+        <p id="status" class="status"></p>
+        <p class="scroll-hint"><i></i>Złote pola mają numery w rogu. Ułóż z nich hasło.</p>
+      </div>
+      <div class="board-scroll" id="board">
+        <div id="grid" class="grid" role="grid" aria-label="Kratka krzyżówki"></div>
+      </div>
+      <div class="keys" id="keys" aria-label="Klawiatura"></div>
+      <form id="phrase-form" class="phrase-form hidden" autocomplete="off">
+        <label for="phrase-input">Złote pola od 1 do 11 ułóż w hasło i wpisz je.</label>
+        <div class="phrase-row">
+          <input
+            id="phrase-input"
+            type="text"
+            maxlength="40"
+            enterkeyhint="go"
+            autocapitalize="characters"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Hasło"
+            aria-label="Hasło ze złotych pól"
+          />
+          <button type="submit">Gotowe</button>
+        </div>
+        <p id="phrase-status" class="phrase-status"></p>
+      </form>
+    </section>
+
+    <div id="sheet" class="sheet hidden">
+      <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <h3 id="sheet-title">Hasła</h3>
+        <div class="clue-columns" id="clue-list"></div>
+        <button class="go" id="close-sheet" type="button">Wróć do kratki</button>
+      </div>
+    </div>
+
+    <div id="success" class="success hidden">
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+      <div class="success-card" role="dialog" aria-modal="true" aria-labelledby="success-title">
+        <p class="eyebrow" id="success-title">Hasło odgadnięte</p>
+        <p class="haslo" id="haslo"></p>
+        <p class="wishline"><span id="love"></span> <span id="wish"></span></p>
+        <div class="coupon">
+          <p class="coupon-kicker">Kupon</p>
+          <p class="coupon-prize">Jeden przytulas<br />od solenizantki</p>
+          <p class="coupon-fine">Ważny dziś wieczór. Pokaż ten ekran Iwonie i odbierz osobiście.</p>
+        </div>
+        <button class="go" id="close-success" type="button">Zostań przy kratce</button>
+      </div>
+    </div>
+
+    <script src="js/puzzle.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
