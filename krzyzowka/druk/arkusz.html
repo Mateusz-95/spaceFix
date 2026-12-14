@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <title>Panoramiczna krzyżówka o Iwonie — kody do druku</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 8mm 8mm 9mm;
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        color: #000;
+      }
+
+      body {
+        font-family: Georgia, "Times New Roman", serif;
+      }
+
+      .screen-note {
+        display: none;
+      }
+
+      .sheet {
+        width: 194mm;
+        height: 274mm;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(5, 1fr);
+        border: 0.35pt dashed #000;
+      }
+
+      .card {
+        display: flex;
+        align-items: center;
+        gap: 3.5mm;
+        padding: 2.5mm 4mm 2.5mm 3mm;
+        border-right: 0.35pt dashed #000;
+        border-bottom: 0.35pt dashed #000;
+        overflow: hidden;
+      }
+
+      .card:nth-child(2n) { border-right: none; }
+      .card:nth-child(n + 9) { border-bottom: none; }
+
+      .card img {
+        width: 38mm;
+        height: 38mm;
+        flex: none;
+      }
+
+      .copy { min-width: 0; }
+
+      .kicker {
+        margin: 0;
+        font-size: 8pt;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .title {
+        margin: 1.2mm 0 0;
+        font-size: 13.5pt;
+        line-height: 1.05;
+      }
+
+      .about {
+        margin: 1mm 0 0;
+        font-size: 11pt;
+        font-style: italic;
+      }
+
+      .foot {
+        width: 194mm;
+        margin: 1.6mm 0 0;
+        font-family: system-ui, sans-serif;
+        font-size: 7.5pt;
+        letter-spacing: 0.01em;
+        text-align: center;
+      }
+
+      @media screen {
+        body {
+          background: #e7e2da;
+          padding: 16px 0 28px;
+        }
+
+        .screen-note {
+          display: block;
+          width: 194mm;
+          margin: 0 auto 8px;
+          font-family: system-ui, sans-serif;
+          font-size: 14px;
+          line-height: 1.4;
+        }
+
+        .page {
+          width: 194mm;
+          margin: 0 auto;
+          background: #fff;
+          box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+        }
+      }
+
+      @media print {
+        .screen-note { display: none !important; }
+        .page { box-shadow: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <p class="screen-note">
+      Wydruk: A4, czarno-biały, rozmiar rzeczywisty, bez nagłówków przeglądarki.
+      Na kartce jest dziesięć kodów. Tnij wzdłuż przerywanych linii.
+    </p>
+    <div class="page">
+      <div class="sheet">
+        <article class="card"><img src="qr.svg" alt="" /><div class="copy"><p class="kicker">Iwona na 40</p><p class="title">Panoramiczna<br />krzyżówka</p><p class="about">o Iwonie</p></div></article>
+        <article class="card"><img src="qr.svg" alt="" /><div class="copy"><p class="kicker">Iwona na 40</p><p class="title">Panoramiczna<br />krzyżówka</p><p class="about">o Iwonie</p></div></article>
+        <article class="card"><img src="qr.svg" alt="" /><div class="copy"><p class="kicker">Iwona na 40</p><p class="title">Panoramiczna<br />krzyżówka</p><p class="about">o Iwonie</p></div></article>
+        <article class="card"><img src="qr.svg" alt="" /><div class="copy"><p class="kicker">Iwona na 40</p><p class="title">Panoramiczna<br />krzyżówka</p><p class="about">o Iwonie</p></div></article>
+        <article class="card"><img src="qr.svg" alt="" /><div class="copy"><p class="kicker">Iwona na 40</p><p class="title">Panoramiczna<br />krzyżówka</p><p class="about">o Iwonie</p></div></article>
+        <article class="card"><img src="qr.svg" alt="" /><div class="copy"><p class="kicker">Iwona na 40</p><p class="title">Panoramiczna<br />krzyżówka</p><p class="about">o Iwonie</p></div></article>
+        <article class="card"><img src="qr.svg" alt="" /><div class="copy"><p class="kicker">Iwona na 40</p><p class="title">Panoramiczna<br />krzyżówka</p><p class="about">o Iwonie</p></div></article>
+        <article class="card"><img src="qr.svg" alt="" /><div class="copy"><p class="kicker">Iwona na 40</p><p class="title">Panoramiczna<br />krzyżówka</p><p class="about">o Iwonie</p></div></article>
+        <article class="card"><img src="qr.svg" alt="" /><div class="copy"><p class="kicker">Iwona na 40</p><p class="title">Panoramiczna<br />krzyżówka</p><p class="about">o Iwonie</p></div></article>
+        <article class="card"><img src="qr.svg" alt="" /><div class="copy"><p class="kicker">Iwona na 40</p><p class="title">Panoramiczna<br />krzyżówka</p><p class="about">o Iwonie</p></div></article>
+      </div>
+      <p class="foot">Dziesięć kodów na jednej kartce. Tnij wzdłuż przerywanych linii.</p>
+    </div>
+  </body>
+</html>
