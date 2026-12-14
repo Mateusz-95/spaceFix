@@ -174,6 +174,13 @@ export const PublishModal: React.FC<Props> = ({ isOpen, onClose, modifiedFiles, 
                   >
                     {progress.message}
                   </p>
+                  {progress.step === 'error' && (
+                    <p className="mt-2 text-xs leading-relaxed text-rose-800">
+                      Szkic cennika zostaje w tej przeglądarce. Nie klikaj „Przywróć
+                      domyślne” — po poprawce tokena lub połączenia możesz opublikować
+                      te same zmiany ponownie.
+                    </p>
+                  )}
 
                   {progress.step === 'done' && (
                     <div className="mt-4 flex flex-wrap gap-2">
